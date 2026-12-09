@@ -1,0 +1,12 @@
+{
+  "name": "juego-metro",
+  "version": "0.1.0",
+  "description": "Motor del juego de Matemáticas Discretas I: coloración de grafos + rutas más baratas (Dijkstra)",
+  "type": "module",
+  "scripts": {
+    "jugar": "node consola.js",
+    "pruebas": "node pruebas/pruebas.js",
+    "optimos": "node herramientas/calcular-optimos.js"
+  },
+  "license": "MIT"
+}
