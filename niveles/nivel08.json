@@ -1,0 +1,138 @@
+{
+  "id": 8,
+  "titulo": "Por arriba o por abajo",
+  "descripcion": "La ruta de abajo tiene menos tramos, pero sus estaciones se pelean entre sí. ¿Cuántos transbordos te va a costar?",
+  "costoOperador": 5,
+  "costoTransbordo": 4,
+  "presupuesto": 45,
+  "viajes": [
+    {
+      "origen": "Us",
+      "destino": "Lc"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Us",
+      "nombre": "Usme",
+      "costo": 4,
+      "x": 0,
+      "y": 150
+    },
+    {
+      "id": "Tu",
+      "nombre": "Tunal",
+      "costo": 1,
+      "x": 140,
+      "y": 0
+    },
+    {
+      "id": "Mo",
+      "nombre": "Molinos",
+      "costo": 2,
+      "x": 140,
+      "y": 300
+    },
+    {
+      "id": "Ve",
+      "nombre": "Venecia",
+      "costo": 6,
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "Sl",
+      "nombre": "Santa Lucía",
+      "costo": 4,
+      "x": 280,
+      "y": 300
+    },
+    {
+      "id": "Re",
+      "nombre": "Restrepo",
+      "costo": 4,
+      "x": 420,
+      "y": 0
+    },
+    {
+      "id": "Ol",
+      "nombre": "Olaya",
+      "costo": 6,
+      "x": 420,
+      "y": 300
+    },
+    {
+      "id": "Lc",
+      "nombre": "Las Cruces",
+      "costo": 2,
+      "x": 560,
+      "y": 150
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Us",
+      "v": "Tu",
+      "costo": 4
+    },
+    {
+      "u": "Re",
+      "v": "Lc",
+      "costo": 1
+    },
+    {
+      "u": "Us",
+      "v": "Mo",
+      "costo": 3
+    },
+    {
+      "u": "Ol",
+      "v": "Lc",
+      "costo": 5
+    },
+    {
+      "u": "Tu",
+      "v": "Ve",
+      "costo": 1
+    },
+    {
+      "u": "Mo",
+      "v": "Sl",
+      "costo": 1
+    },
+    {
+      "u": "Ve",
+      "v": "Sl",
+      "costo": 5
+    },
+    {
+      "u": "Ve",
+      "v": "Re",
+      "costo": 2
+    },
+    {
+      "u": "Sl",
+      "v": "Ol",
+      "costo": 2
+    },
+    {
+      "u": "Re",
+      "v": "Ol",
+      "costo": 4
+    }
+  ],
+  "peleas": [
+    [
+      "Tu",
+      "Ve"
+    ],
+    [
+      "Us",
+      "Lc"
+    ],
+    [
+      "Lc",
+      "Re"
+    ]
+  ]
+}

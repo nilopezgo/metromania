@@ -1,0 +1,77 @@
+{
+  "id": 3,
+  "titulo": "Dos que no se hablan",
+  "descripcion": "Si tu ruta pasa por las dos, necesitas dos operadores. ¿Te conviene o mejor das la vuelta?",
+  "costoOperador": 5,
+  "costoTransbordo": 4,
+  "presupuesto": 17,
+  "viajes": [
+    {
+      "origen": "Am",
+      "destino": "Ce"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Am",
+      "nombre": "Américas",
+      "costo": 1,
+      "x": 80,
+      "y": 200
+    },
+    {
+      "id": "Ke",
+      "nombre": "Kennedy",
+      "costo": 1,
+      "x": 300,
+      "y": 80
+    },
+    {
+      "id": "Pu",
+      "nombre": "Puente Aranda",
+      "costo": 1,
+      "x": 300,
+      "y": 320
+    },
+    {
+      "id": "Ce",
+      "nombre": "Centro",
+      "costo": 1,
+      "x": 520,
+      "y": 200
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Am",
+      "v": "Ke",
+      "costo": 2
+    },
+    {
+      "u": "Ke",
+      "v": "Ce",
+      "costo": 2
+    },
+    {
+      "u": "Am",
+      "v": "Pu",
+      "costo": 3
+    },
+    {
+      "u": "Pu",
+      "v": "Ce",
+      "costo": 3
+    },
+    {
+      "u": "Ke",
+      "v": "Pu",
+      "costo": 2
+    }
+  ],
+  "peleas": [
+    [
+      "Ke",
+      "Ce"
+    ]
+  ]
+}

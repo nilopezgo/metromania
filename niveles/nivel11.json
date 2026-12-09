@@ -1,0 +1,155 @@
+{
+  "id": 11,
+  "titulo": "Operadores carísimos",
+  "descripcion": "Cada operador cuesta $12 y el transbordo solo $1. Ahora lo caro es abrir operadores.",
+  "costoOperador": 12,
+  "costoTransbordo": 1,
+  "presupuesto": 43,
+  "viajes": [
+    {
+      "origen": "Su",
+      "destino": "C7"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Su",
+      "nombre": "Suba",
+      "costo": 1,
+      "x": 0,
+      "y": 150
+    },
+    {
+      "id": "Ni",
+      "nombre": "Niza",
+      "costo": 2,
+      "x": 140,
+      "y": 0
+    },
+    {
+      "id": "Al",
+      "nombre": "Alhambra",
+      "costo": 3,
+      "x": 140,
+      "y": 300
+    },
+    {
+      "id": "C1",
+      "nombre": "Calle 100",
+      "costo": 1,
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "Ps",
+      "nombre": "Pepe Sierra",
+      "costo": 1,
+      "x": 280,
+      "y": 300
+    },
+    {
+      "id": "C8",
+      "nombre": "Calle 85",
+      "costo": 1,
+      "x": 420,
+      "y": 0
+    },
+    {
+      "id": "Vi",
+      "nombre": "Virrey",
+      "costo": 1,
+      "x": 420,
+      "y": 300
+    },
+    {
+      "id": "C7",
+      "nombre": "Calle 72",
+      "costo": 3,
+      "x": 560,
+      "y": 150
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Su",
+      "v": "Ni",
+      "costo": 2
+    },
+    {
+      "u": "C8",
+      "v": "C7",
+      "costo": 2
+    },
+    {
+      "u": "Su",
+      "v": "Al",
+      "costo": 2
+    },
+    {
+      "u": "Vi",
+      "v": "C7",
+      "costo": 1
+    },
+    {
+      "u": "Ni",
+      "v": "Al",
+      "costo": 5
+    },
+    {
+      "u": "Ni",
+      "v": "C1",
+      "costo": 1
+    },
+    {
+      "u": "C1",
+      "v": "Ps",
+      "costo": 4
+    },
+    {
+      "u": "C1",
+      "v": "C8",
+      "costo": 3
+    },
+    {
+      "u": "C1",
+      "v": "Vi",
+      "costo": 2
+    },
+    {
+      "u": "Ps",
+      "v": "Vi",
+      "costo": 3
+    },
+    {
+      "u": "C8",
+      "v": "Vi",
+      "costo": 3
+    }
+  ],
+  "peleas": [
+    [
+      "C7",
+      "Su"
+    ],
+    [
+      "Ni",
+      "Vi"
+    ],
+    [
+      "Ps",
+      "C7"
+    ],
+    [
+      "C7",
+      "C1"
+    ],
+    [
+      "Vi",
+      "C1"
+    ],
+    [
+      "Ni",
+      "Su"
+    ]
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": 5,
+  "titulo": "El triángulo",
+  "descripcion": "Américas, Teusaquillo y Chapinero se pelean entre sí. Pasar por Teusaquillo es corto, pero ¿cuántos operadores te va a costar?",
+  "costoOperador": 5,
+  "costoTransbordo": 3,
+  "presupuesto": 33,
+  "viajes": [
+    {
+      "origen": "Am",
+      "destino": "Ch"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Am",
+      "nombre": "Américas",
+      "costo": 1,
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "Ke",
+      "nombre": "Kennedy",
+      "costo": 1,
+      "x": 190,
+      "y": 90
+    },
+    {
+      "id": "Re",
+      "nombre": "Restrepo",
+      "costo": 2,
+      "x": 190,
+      "y": 310
+    },
+    {
+      "id": "Te",
+      "nombre": "Teusaquillo",
+      "costo": 1,
+      "x": 330,
+      "y": 170
+    },
+    {
+      "id": "Ga",
+      "nombre": "Galerías",
+      "costo": 1,
+      "x": 470,
+      "y": 60
+    },
+    {
+      "id": "Sa",
+      "nombre": "Santa Fe",
+      "costo": 3,
+      "x": 370,
+      "y": 330
+    },
+    {
+      "id": "Ch",
+      "nombre": "Chapinero",
+      "costo": 1,
+      "x": 540,
+      "y": 200
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Am",
+      "v": "Ke",
+      "costo": 2
+    },
+    {
+      "u": "Ke",
+      "v": "Te",
+      "costo": 2
+    },
+    {
+      "u": "Am",
+      "v": "Re",
+      "costo": 2
+    },
+    {
+      "u": "Re",
+      "v": "Te",
+      "costo": 3
+    },
+    {
+      "u": "Te",
+      "v": "Ga",
+      "costo": 2
+    },
+    {
+      "u": "Ga",
+      "v": "Ch",
+      "costo": 2
+    },
+    {
+      "u": "Te",
+      "v": "Ch",
+      "costo": 4
+    },
+    {
+      "u": "Re",
+      "v": "Sa",
+      "costo": 4
+    },
+    {
+      "u": "Sa",
+      "v": "Ch",
+      "costo": 8
+    }
+  ],
+  "peleas": [
+    [
+      "Am",
+      "Te"
+    ],
+    [
+      "Te",
+      "Ch"
+    ],
+    [
+      "Am",
+      "Ch"
+    ],
+    [
+      "Ke",
+      "Te"
+    ]
+  ]
+}

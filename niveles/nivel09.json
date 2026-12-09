@@ -1,0 +1,174 @@
+{
+  "id": 9,
+  "titulo": "Cuatro rivales",
+  "descripcion": "Si tu ruta pasa por las cuatro, necesitas 4 operadores. Por arriba hay otra vía, pero es larga.",
+  "costoOperador": 5,
+  "costoTransbordo": 2,
+  "presupuesto": 42,
+  "viajes": [
+    {
+      "origen": "Fo",
+      "destino": "Te"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Fo",
+      "nombre": "Fontibón",
+      "costo": 1,
+      "x": 0,
+      "y": 320
+    },
+    {
+      "id": "Mo",
+      "nombre": "Modelia",
+      "costo": 1,
+      "x": 115,
+      "y": 500
+    },
+    {
+      "id": "Cp",
+      "nombre": "Capellanía",
+      "costo": 2,
+      "x": 215,
+      "y": 320
+    },
+    {
+      "id": "Sa",
+      "nombre": "Salitre",
+      "costo": 1,
+      "x": 330,
+      "y": 500
+    },
+    {
+      "id": "Ge",
+      "nombre": "Gran Estación",
+      "costo": 2,
+      "x": 560,
+      "y": 420
+    },
+    {
+      "id": "Co",
+      "nombre": "Corferias",
+      "costo": 1,
+      "x": 430,
+      "y": 250
+    },
+    {
+      "id": "Qp",
+      "nombre": "Quinta Paredes",
+      "costo": 1,
+      "x": 660,
+      "y": 170
+    },
+    {
+      "id": "Te",
+      "nombre": "Teusaquillo",
+      "costo": 1,
+      "x": 990,
+      "y": 320
+    },
+    {
+      "id": "Pa",
+      "nombre": "Puente Aranda",
+      "costo": 2,
+      "x": 60,
+      "y": 40
+    },
+    {
+      "id": "Pl",
+      "nombre": "Paloquemao",
+      "costo": 2,
+      "x": 930,
+      "y": 40
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Fo",
+      "v": "Mo",
+      "costo": 2
+    },
+    {
+      "u": "Fo",
+      "v": "Cp",
+      "costo": 2
+    },
+    {
+      "u": "Mo",
+      "v": "Sa",
+      "costo": 2
+    },
+    {
+      "u": "Cp",
+      "v": "Sa",
+      "costo": 2
+    },
+    {
+      "u": "Sa",
+      "v": "Ge",
+      "costo": 2
+    },
+    {
+      "u": "Sa",
+      "v": "Co",
+      "costo": 3
+    },
+    {
+      "u": "Ge",
+      "v": "Qp",
+      "costo": 1
+    },
+    {
+      "u": "Co",
+      "v": "Qp",
+      "costo": 2
+    },
+    {
+      "u": "Qp",
+      "v": "Te",
+      "costo": 2
+    },
+    {
+      "u": "Fo",
+      "v": "Pa",
+      "costo": 5
+    },
+    {
+      "u": "Pa",
+      "v": "Pl",
+      "costo": 15
+    },
+    {
+      "u": "Pl",
+      "v": "Te",
+      "costo": 5
+    }
+  ],
+  "peleas": [
+    [
+      "Fo",
+      "Sa"
+    ],
+    [
+      "Fo",
+      "Qp"
+    ],
+    [
+      "Fo",
+      "Te"
+    ],
+    [
+      "Sa",
+      "Qp"
+    ],
+    [
+      "Sa",
+      "Te"
+    ],
+    [
+      "Qp",
+      "Te"
+    ]
+  ]
+}

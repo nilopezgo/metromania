@@ -1,0 +1,151 @@
+{
+  "id": 10,
+  "titulo": "Rutas que se cruzan",
+  "descripcion": "Dos viajes comparten los mismos operadores. Elige colores que les sirvan a los dos.",
+  "costoOperador": 5,
+  "costoTransbordo": 4,
+  "presupuesto": 50,
+  "viajes": [
+    {
+      "origen": "En",
+      "destino": "Ch"
+    },
+    {
+      "origen": "No",
+      "destino": "Sa"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "En",
+      "nombre": "Engativá",
+      "costo": 2,
+      "x": 0,
+      "y": 150
+    },
+    {
+      "id": "Al",
+      "nombre": "Álamos",
+      "costo": 1,
+      "x": 140,
+      "y": 0
+    },
+    {
+      "id": "No",
+      "nombre": "Normandía",
+      "costo": 2,
+      "x": 140,
+      "y": 300
+    },
+    {
+      "id": "By",
+      "nombre": "Boyacá",
+      "costo": 1,
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "Fe",
+      "nombre": "Las Ferias",
+      "costo": 2,
+      "x": 280,
+      "y": 300
+    },
+    {
+      "id": "Sa",
+      "nombre": "Salitre",
+      "costo": 1,
+      "x": 420,
+      "y": 0
+    },
+    {
+      "id": "Sb",
+      "nombre": "Simón Bolívar",
+      "costo": 3,
+      "x": 420,
+      "y": 300
+    },
+    {
+      "id": "Ch",
+      "nombre": "Chapinero",
+      "costo": 1,
+      "x": 560,
+      "y": 150
+    }
+  ],
+  "tramos": [
+    {
+      "u": "En",
+      "v": "Al",
+      "costo": 5
+    },
+    {
+      "u": "Sa",
+      "v": "Ch",
+      "costo": 5
+    },
+    {
+      "u": "En",
+      "v": "No",
+      "costo": 3
+    },
+    {
+      "u": "Sb",
+      "v": "Ch",
+      "costo": 4
+    },
+    {
+      "u": "Al",
+      "v": "By",
+      "costo": 1
+    },
+    {
+      "u": "No",
+      "v": "Fe",
+      "costo": 3
+    },
+    {
+      "u": "By",
+      "v": "Fe",
+      "costo": 3
+    },
+    {
+      "u": "By",
+      "v": "Sa",
+      "costo": 4
+    },
+    {
+      "u": "By",
+      "v": "Sb",
+      "costo": 3
+    },
+    {
+      "u": "Fe",
+      "v": "Sb",
+      "costo": 2
+    },
+    {
+      "u": "Sa",
+      "v": "Sb",
+      "costo": 1
+    }
+  ],
+  "peleas": [
+    [
+      "Ch",
+      "En"
+    ],
+    [
+      "En",
+      "Al"
+    ],
+    [
+      "Sa",
+      "By"
+    ],
+    [
+      "No",
+      "Ch"
+    ]
+  ]
+}

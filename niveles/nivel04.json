@@ -1,0 +1,114 @@
+{
+  "id": 4,
+  "titulo": "Barrios rivales",
+  "descripcion": "Suba y Chapinero están peleadas: tu ruta necesita al menos dos operadores. ¿Dónde te conviene hacer el transbordo?",
+  "costoOperador": 5,
+  "costoTransbordo": 4,
+  "presupuesto": 27,
+  "viajes": [
+    {
+      "origen": "Su",
+      "destino": "Ch"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Su",
+      "nombre": "Suba",
+      "costo": 1,
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "Ni",
+      "nombre": "Niza",
+      "costo": 1,
+      "x": 220,
+      "y": 90
+    },
+    {
+      "id": "Ca",
+      "nombre": "Calle 80",
+      "costo": 1,
+      "x": 220,
+      "y": 310
+    },
+    {
+      "id": "Ba",
+      "nombre": "Barrios Unidos",
+      "costo": 1,
+      "x": 380,
+      "y": 90
+    },
+    {
+      "id": "Te",
+      "nombre": "Teusaquillo",
+      "costo": 1,
+      "x": 380,
+      "y": 310
+    },
+    {
+      "id": "Ch",
+      "nombre": "Chapinero",
+      "costo": 1,
+      "x": 540,
+      "y": 200
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Su",
+      "v": "Ni",
+      "costo": 2
+    },
+    {
+      "u": "Ni",
+      "v": "Ba",
+      "costo": 2
+    },
+    {
+      "u": "Ba",
+      "v": "Ch",
+      "costo": 2
+    },
+    {
+      "u": "Su",
+      "v": "Ca",
+      "costo": 3
+    },
+    {
+      "u": "Ca",
+      "v": "Te",
+      "costo": 3
+    },
+    {
+      "u": "Te",
+      "v": "Ch",
+      "costo": 2
+    },
+    {
+      "u": "Ni",
+      "v": "Te",
+      "costo": 3
+    },
+    {
+      "u": "Ca",
+      "v": "Ba",
+      "costo": 3
+    }
+  ],
+  "peleas": [
+    [
+      "Su",
+      "Ch"
+    ],
+    [
+      "Su",
+      "Ni"
+    ],
+    [
+      "Ba",
+      "Ch"
+    ]
+  ]
+}

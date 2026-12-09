@@ -1,0 +1,187 @@
+{
+  "id": 12,
+  "titulo": "Gran final",
+  "descripcion": "Tres viajes, una sola red de operadores. Planea los colores pensando en todos.",
+  "costoOperador": 5,
+  "costoTransbordo": 3,
+  "presupuesto": 99,
+  "viajes": [
+    {
+      "origen": "Pa",
+      "destino": "Ci"
+    },
+    {
+      "origen": "Bn",
+      "destino": "Pq"
+    },
+    {
+      "origen": "Ke",
+      "destino": "Sv"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Pa",
+      "nombre": "Portal Américas",
+      "costo": 2,
+      "x": 0,
+      "y": 150
+    },
+    {
+      "id": "Ke",
+      "nombre": "Kennedy",
+      "costo": 1,
+      "x": 157,
+      "y": 0
+    },
+    {
+      "id": "Bn",
+      "nombre": "Banderas",
+      "costo": 1,
+      "x": 157,
+      "y": 300
+    },
+    {
+      "id": "Md",
+      "nombre": "Mandalay",
+      "costo": 1,
+      "x": 314,
+      "y": 0
+    },
+    {
+      "id": "Ms",
+      "nombre": "Marsella",
+      "costo": 3,
+      "x": 314,
+      "y": 300
+    },
+    {
+      "id": "Pu",
+      "nombre": "Puente Aranda",
+      "costo": 2,
+      "x": 470,
+      "y": 0
+    },
+    {
+      "id": "Ri",
+      "nombre": "Ricaurte",
+      "costo": 1,
+      "x": 470,
+      "y": 300
+    },
+    {
+      "id": "Pq",
+      "nombre": "Paloquemao",
+      "costo": 3,
+      "x": 627,
+      "y": 0
+    },
+    {
+      "id": "Sv",
+      "nombre": "San Victorino",
+      "costo": 1,
+      "x": 627,
+      "y": 300
+    },
+    {
+      "id": "Ci",
+      "nombre": "Centro Internacional",
+      "costo": 1,
+      "x": 784,
+      "y": 150
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Pa",
+      "v": "Ke",
+      "costo": 1
+    },
+    {
+      "u": "Pq",
+      "v": "Ci",
+      "costo": 1
+    },
+    {
+      "u": "Pa",
+      "v": "Bn",
+      "costo": 5
+    },
+    {
+      "u": "Sv",
+      "v": "Ci",
+      "costo": 4
+    },
+    {
+      "u": "Ke",
+      "v": "Bn",
+      "costo": 5
+    },
+    {
+      "u": "Ke",
+      "v": "Md",
+      "costo": 5
+    },
+    {
+      "u": "Ke",
+      "v": "Ms",
+      "costo": 1
+    },
+    {
+      "u": "Bn",
+      "v": "Ms",
+      "costo": 5
+    },
+    {
+      "u": "Md",
+      "v": "Ms",
+      "costo": 1
+    },
+    {
+      "u": "Md",
+      "v": "Pu",
+      "costo": 4
+    },
+    {
+      "u": "Ms",
+      "v": "Ri",
+      "costo": 5
+    },
+    {
+      "u": "Pu",
+      "v": "Ri",
+      "costo": 5
+    },
+    {
+      "u": "Ri",
+      "v": "Sv",
+      "costo": 5
+    }
+  ],
+  "peleas": [
+    [
+      "Sv",
+      "Pu"
+    ],
+    [
+      "Pa",
+      "Ke"
+    ],
+    [
+      "Pu",
+      "Ci"
+    ],
+    [
+      "Sv",
+      "Ke"
+    ],
+    [
+      "Sv",
+      "Pa"
+    ],
+    [
+      "Ms",
+      "Ri"
+    ]
+  ]
+}

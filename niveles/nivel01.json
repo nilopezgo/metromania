@@ -1,0 +1,89 @@
+{
+  "id": 1,
+  "titulo": "Primer viaje",
+  "descripcion": "Cada tramo y cada estación tienen precio. Busca la ruta más barata.",
+  "costoOperador": 5,
+  "costoTransbordo": 3,
+  "presupuesto": 24,
+  "viajes": [
+    {
+      "origen": "Bo",
+      "destino": "Ce"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Bo",
+      "nombre": "Bosa",
+      "costo": 1,
+      "x": 60,
+      "y": 300
+    },
+    {
+      "id": "Ke",
+      "nombre": "Kennedy",
+      "costo": 1,
+      "x": 180,
+      "y": 170
+    },
+    {
+      "id": "Am",
+      "nombre": "Américas",
+      "costo": 1,
+      "x": 300,
+      "y": 300
+    },
+    {
+      "id": "Re",
+      "nombre": "Restrepo",
+      "costo": 1,
+      "x": 420,
+      "y": 170
+    },
+    {
+      "id": "Ce",
+      "nombre": "Centro",
+      "costo": 1,
+      "x": 540,
+      "y": 300
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Bo",
+      "v": "Ke",
+      "costo": 2
+    },
+    {
+      "u": "Bo",
+      "v": "Am",
+      "costo": 5
+    },
+    {
+      "u": "Ke",
+      "v": "Am",
+      "costo": 1
+    },
+    {
+      "u": "Ke",
+      "v": "Re",
+      "costo": 5
+    },
+    {
+      "u": "Am",
+      "v": "Re",
+      "costo": 2
+    },
+    {
+      "u": "Re",
+      "v": "Ce",
+      "costo": 3
+    },
+    {
+      "u": "Am",
+      "v": "Ce",
+      "costo": 7
+    }
+  ],
+  "peleas": []
+}

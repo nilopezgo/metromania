@@ -1,0 +1,101 @@
+{
+  "id": 2,
+  "titulo": "Lo más corto no es lo más barato",
+  "descripcion": "Ahora las estaciones también cuestan.",
+  "costoOperador": 5,
+  "costoTransbordo": 3,
+  "presupuesto": 19,
+  "viajes": [
+    {
+      "origen": "Us",
+      "destino": "Ch"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Us",
+      "nombre": "Usaquén",
+      "costo": 1,
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "C1",
+      "nombre": "Calle 100",
+      "costo": 6,
+      "x": 300,
+      "y": 70
+    },
+    {
+      "id": "Ce",
+      "nombre": "Cedritos",
+      "costo": 1,
+      "x": 280,
+      "y": 220
+    },
+    {
+      "id": "Ni",
+      "nombre": "Niza",
+      "costo": 2,
+      "x": 400,
+      "y": 330
+    },
+    {
+      "id": "Su",
+      "nombre": "Suba",
+      "costo": 1,
+      "x": 160,
+      "y": 340
+    },
+    {
+      "id": "Ch",
+      "nombre": "Chapinero",
+      "costo": 1,
+      "x": 540,
+      "y": 200
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Us",
+      "v": "C1",
+      "costo": 2
+    },
+    {
+      "u": "C1",
+      "v": "Ch",
+      "costo": 2
+    },
+    {
+      "u": "Us",
+      "v": "Ce",
+      "costo": 3
+    },
+    {
+      "u": "Ce",
+      "v": "Ch",
+      "costo": 4
+    },
+    {
+      "u": "Ce",
+      "v": "Ni",
+      "costo": 2
+    },
+    {
+      "u": "Ni",
+      "v": "Ch",
+      "costo": 2
+    },
+    {
+      "u": "Su",
+      "v": "Us",
+      "costo": 2
+    },
+    {
+      "u": "Su",
+      "v": "Ni",
+      "costo": 3
+    }
+  ],
+  "peleas": []
+}

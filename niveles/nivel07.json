@@ -1,0 +1,143 @@
+{
+  "id": 7,
+  "titulo": "Hora pico",
+  "descripcion": "Cada transbordo cuesta $6. La ruta más barata a primera vista te obliga a cambiar de operador.",
+  "costoOperador": 5,
+  "costoTransbordo": 6,
+  "presupuesto": 28,
+  "viajes": [
+    {
+      "origen": "Bo",
+      "destino": "Ce"
+    }
+  ],
+  "estaciones": [
+    {
+      "id": "Bo",
+      "nombre": "Bosa",
+      "costo": 1,
+      "x": 0,
+      "y": 150
+    },
+    {
+      "id": "Ti",
+      "nombre": "Tintal",
+      "costo": 3,
+      "x": 140,
+      "y": 0
+    },
+    {
+      "id": "Pb",
+      "nombre": "Patio Bonito",
+      "costo": 3,
+      "x": 140,
+      "y": 300
+    },
+    {
+      "id": "Ke",
+      "nombre": "Kennedy",
+      "costo": 3,
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "Bn",
+      "nombre": "Banderas",
+      "costo": 2,
+      "x": 280,
+      "y": 300
+    },
+    {
+      "id": "Ms",
+      "nombre": "Marsella",
+      "costo": 2,
+      "x": 420,
+      "y": 0
+    },
+    {
+      "id": "Am",
+      "nombre": "Américas",
+      "costo": 1,
+      "x": 420,
+      "y": 300
+    },
+    {
+      "id": "Ce",
+      "nombre": "Centro",
+      "costo": 1,
+      "x": 560,
+      "y": 150
+    }
+  ],
+  "tramos": [
+    {
+      "u": "Bo",
+      "v": "Ti",
+      "costo": 1
+    },
+    {
+      "u": "Ms",
+      "v": "Ce",
+      "costo": 4
+    },
+    {
+      "u": "Bo",
+      "v": "Pb",
+      "costo": 2
+    },
+    {
+      "u": "Am",
+      "v": "Ce",
+      "costo": 5
+    },
+    {
+      "u": "Ti",
+      "v": "Pb",
+      "costo": 3
+    },
+    {
+      "u": "Ti",
+      "v": "Bn",
+      "costo": 1
+    },
+    {
+      "u": "Pb",
+      "v": "Bn",
+      "costo": 3
+    },
+    {
+      "u": "Ke",
+      "v": "Bn",
+      "costo": 3
+    },
+    {
+      "u": "Ke",
+      "v": "Ms",
+      "costo": 4
+    },
+    {
+      "u": "Bn",
+      "v": "Am",
+      "costo": 2
+    },
+    {
+      "u": "Ms",
+      "v": "Am",
+      "costo": 5
+    }
+  ],
+  "peleas": [
+    [
+      "Am",
+      "Ti"
+    ],
+    [
+      "Ce",
+      "Ms"
+    ],
+    [
+      "Bn",
+      "Ke"
+    ]
+  ]
+}
