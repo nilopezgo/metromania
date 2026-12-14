@@ -21,6 +21,7 @@ import { configurarImagenes, imagen, gorra, claseConImagen } from './imagenes.js
 import { olvidarFondo } from './fondo.js';
 import { dibujarMapa } from './mapa.js';
 import { htmlVentanaInicio, htmlVentanaResultado } from './ventanas.js';
+import { CLAVE_TUTORIAL, avanzarTutorialSiSePuede, dibujarTutorial } from './tutorial.js';
 
 
 // Arranca el juego.
@@ -59,6 +60,7 @@ export function iniciarInterfaz(opciones) {
     verSolucion: false,      // mostrando la solución óptima
     superados: leerProgreso(),
     flotante: null,          // el "+$X" que flota: { id, texto, sube }
+    tutorial: null,          // paso del tutorial (null = no hay tutorial)
   };
   let temporizadorMensaje = null;
 
@@ -84,6 +86,7 @@ export function iniciarInterfaz(opciones) {
   html += '<div class="menu menu-pista" id="menu-pista" hidden>';
   html += '<button type="button" data-accion="pista">' + imagen('pista', 'mini') + ' Pista</button>';
   html += '<button type="button" data-accion="solucion">' + imagen('solucion', 'mini') + ' Ver solución</button>';
+  html += '<button type="button" data-accion="tutorial"><span class="icono-ayuda">?</span> ¿Cómo se juega?</button>';
   html += '</div>';
   html += '</div>';
   html += '</div>';
@@ -111,6 +114,7 @@ export function iniciarInterfaz(opciones) {
   html += '</div>';
 
   html += '</div>';
+  html += '<div class="capa-tutorial" id="tutorial" hidden></div>';
   html += '<div class="fondo-modal" id="modal" hidden></div>';
   raiz.innerHTML = html;
 
@@ -144,6 +148,23 @@ export function iniciarInterfaz(opciones) {
     }
   }
 
+  // ¿El jugador ya vio (o saltó) el tutorial alguna vez?
+  function tutorialVisto() {
+    try {
+      return localStorage.getItem(CLAVE_TUTORIAL) === 'si';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function marcarTutorialVisto() {
+    try {
+      localStorage.setItem(CLAVE_TUTORIAL, 'si');
+    } catch (error) {
+      // el navegador no deja guardar datos: no pasa nada
+    }
+  }
+
   // Un nivel se puede jugar si es el primero, si se superó el anterior o si ya se superó él mismo.
   function estaDesbloqueado(i) {
     return i === 0 || juego.superados.has(i - 1) || juego.superados.has(i);
@@ -167,6 +188,7 @@ export function iniciarInterfaz(opciones) {
     juego.resultado = null;
     juego.verSolucion = false;
     juego.flotante = null;
+    juego.tutorial = null;
     olvidarFondo();
     mostrarMensaje('', '');
     dibujar();
@@ -275,6 +297,20 @@ export function iniciarInterfaz(opciones) {
       juego.intro = true;
     } else if (nombre === 'jugar') {
       juego.intro = false;
+      // La primera vez que se juega el nivel 1, arranca el tutorial.
+      if (juego.indice === 0 && !tutorialVisto()) {
+        juego.tutorial = 0;
+      }
+    } else if (nombre === 'tutorial') {
+      // El tutorial siempre se juega en el nivel 1, empezando de cero.
+      cargarNivel(0);
+      juego.intro = false;
+      juego.tutorial = 0;
+    } else if (nombre === 'tutorial-siguiente') {
+      juego.tutorial = juego.tutorial + 1;
+    } else if (nombre === 'tutorial-saltar') {
+      juego.tutorial = null;
+      marcarTutorialVisto();
     } else if (nombre === 'deshacer') {
       juego.menu = null;
       juego.verSolucion = false;
@@ -421,6 +457,7 @@ export function iniciarInterfaz(opciones) {
     temporizadorTamano = setTimeout(function () {
       olvidarFondo();
       dibujarMapa(juego);
+      dibujarTutorial(juego, elemento('tutorial'));
     }, 150);
   });
 
@@ -432,6 +469,11 @@ export function iniciarInterfaz(opciones) {
   // Vuelve a dibujar todo. El orden importa: el aviso y la bandeja van antes
   // del mapa, porque el mapa mide cuánto espacio le dejan.
   function dibujar() {
+    // Si el paso del tutorial ya se cumplió, pasar al siguiente.
+    if (avanzarTutorialSiSePuede(juego)) {
+      juego.tutorial = null;
+      marcarTutorialVisto();
+    }
     dibujarCabecera();
     dibujarMenus();
     dibujarDinero();
@@ -440,6 +482,8 @@ export function iniciarInterfaz(opciones) {
     dibujarMapa(juego);
     dibujarMensaje();
     dibujarVentana();
+    // El tutorial va de último: necesita que todo lo demás ya esté en su sitio.
+    dibujarTutorial(juego, elemento('tutorial'));
   }
 
   // Placa "NV n" y letrero con el viaje.

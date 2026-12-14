@@ -370,6 +370,26 @@ img.img, img.mini, img.icono-letrero, img.icono-dinero, img.estrella-grande { ob
 .tarjeta > .boton-juego { width: 100%; font-size: 28px; min-height: 64px; }
 
 /* ---------- pantallas angostas (celular) ---------- */
+/* ---------- tutorial ---------- */
+.capa-tutorial { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.cortina { position: fixed; background: rgba(15, 23, 42, .62); pointer-events: auto; }
+.cortina.transparente { background: transparent; }
+.marco-tutorial { position: fixed; border-radius: 18px; border: 4px solid var(--oro); box-shadow: 0 0 0 3px #fff, 0 0 22px 6px rgba(242, 193, 78, .85); pointer-events: none; animation: latido 1s ease-in-out infinite alternate; }
+@keyframes latido { from { box-shadow: 0 0 0 3px #fff, 0 0 10px 2px rgba(242, 193, 78, .6); } to { box-shadow: 0 0 0 3px #fff, 0 0 26px 9px rgba(242, 193, 78, .95); } }
+.globo-tutorial { position: fixed; width: min(380px, calc(100vw - 24px)); pointer-events: auto; padding: 14px 16px 12px; border-radius: 20px; background: #fffdf5; border: 3px solid var(--tinta); box-shadow: 0 5px 0 var(--tinta), 0 14px 28px rgba(0, 0, 0, .3); color: var(--tinta); }
+.globo-tutorial.libre { border-color: var(--oro-osc); box-shadow: 0 5px 0 var(--oro-osc), 0 10px 22px rgba(0, 0, 0, .25); }
+.globo-tutorial h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--titulo); color: var(--noche); }
+.globo-tutorial p { margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+.globo-tutorial p b { color: var(--noche); }
+.cuenta-tutorial { float: right; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: var(--noche); color: var(--oro); font: 13px var(--titulo); }
+.botones-tutorial { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.botones-tutorial .saltar { border: 0; background: none; padding: 8px 4px; min-height: 40px; color: #64748b; font-weight: 800; text-decoration: underline; }
+.botones-tutorial .boton-juego { min-height: 46px; padding: 6px 18px; font-size: 18px; }
+.señal-tocar { font: 17px var(--titulo); color: var(--oro-osc); animation: latido-texto .6s ease-in-out infinite alternate; }
+@keyframes latido-texto { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.enlace-tutorial { display: block; margin: 10px auto 0; border: 0; background: none; padding: 6px; min-height: 40px; color: var(--noche); font-weight: 800; text-decoration: underline; }
+.icono-ayuda { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--oro); color: var(--noche); font: 16px var(--titulo); flex: none; }
+
 @media (max-width: 760px) {
   .cabecera, .zona-inf { padding: 8px; }
   .zona-inf { padding-top: 0; gap: 6px; }

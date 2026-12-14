@@ -50,6 +50,7 @@ export function htmlVentanaInicio(juego) {
   }
   contenido += '<p class="nota">' + escaparTexto(consejo) + '</p>';
   contenido += '<button type="button" class="boton-juego verde grande" data-accion="jugar">¡A jugar! <span class="flecha">▶</span></button>';
+  contenido += '<button type="button" class="enlace-tutorial" data-accion="tutorial">¿Cómo se juega? Ver el tutorial</button>';
 
   return marcoVentana(juego.indice + 1, escaparTexto(nivel.titulo), contenido, '');
 }
