@@ -63,6 +63,7 @@ juego-metro/
 │   ├── mapa.js             dibuja el mapa: rieles, rutas, estaciones, etiquetas
 │   ├── peleas.js           grupos de rivales y rayos de las peleas
 │   ├── ventanas.js         ventana de inicio de nivel y ventana de resultado
+│   ├── tutorial.js         tutorial guiado sobre el Nivel 1 (pasos, globo, zona iluminada)
 │   ├── fondo.js            ilustración de fondo o ciudad dibujada con código
 │   ├── imagenes.js         elige entre la imagen propia y el dibujo provisional
 │   ├── utilidades.js       colores, escapar texto, distancias, azar con semilla

@@ -378,6 +378,26 @@ img.img, img.mini, img.icono-letrero, img.icono-dinero, img.estrella-grande { ob
 .tarjeta > .boton-juego { width: 100%; font-size: 28px; min-height: 64px; }
 
 /* ---------- pantallas angostas (celular) ---------- */
+/* ---------- tutorial ---------- */
+.capa-tutorial { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.cortina { position: fixed; background: rgba(15, 23, 42, .62); pointer-events: auto; }
+.cortina.transparente { background: transparent; }
+.marco-tutorial { position: fixed; border-radius: 18px; border: 4px solid var(--oro); box-shadow: 0 0 0 3px #fff, 0 0 22px 6px rgba(242, 193, 78, .85); pointer-events: none; animation: latido 1s ease-in-out infinite alternate; }
+@keyframes latido { from { box-shadow: 0 0 0 3px #fff, 0 0 10px 2px rgba(242, 193, 78, .6); } to { box-shadow: 0 0 0 3px #fff, 0 0 26px 9px rgba(242, 193, 78, .95); } }
+.globo-tutorial { position: fixed; width: min(380px, calc(100vw - 24px)); pointer-events: auto; padding: 14px 16px 12px; border-radius: 20px; background: #fffdf5; border: 3px solid var(--tinta); box-shadow: 0 5px 0 var(--tinta), 0 14px 28px rgba(0, 0, 0, .3); color: var(--tinta); }
+.globo-tutorial.libre { border-color: var(--oro-osc); box-shadow: 0 5px 0 var(--oro-osc), 0 10px 22px rgba(0, 0, 0, .25); }
+.globo-tutorial h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--titulo); color: var(--noche); }
+.globo-tutorial p { margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+.globo-tutorial p b { color: var(--noche); }
+.cuenta-tutorial { float: right; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: var(--noche); color: var(--oro); font: 13px var(--titulo); }
+.botones-tutorial { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.botones-tutorial .saltar { border: 0; background: none; padding: 8px 4px; min-height: 40px; color: #64748b; font-weight: 800; text-decoration: underline; }
+.botones-tutorial .boton-juego { min-height: 46px; padding: 6px 18px; font-size: 18px; }
+.señal-tocar { font: 17px var(--titulo); color: var(--oro-osc); animation: latido-texto .6s ease-in-out infinite alternate; }
+@keyframes latido-texto { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.enlace-tutorial { display: block; margin: 10px auto 0; border: 0; background: none; padding: 6px; min-height: 40px; color: var(--noche); font-weight: 800; text-decoration: underline; }
+.icono-ayuda { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--oro); color: var(--noche); font: 16px var(--titulo); flex: none; }
+
 @media (max-width: 760px) {
   .cabecera, .zona-inf { padding: 8px; }
   .zona-inf { padding-top: 0; gap: 6px; }
@@ -3402,6 +3422,7 @@ function htmlVentanaInicio(juego) {
   }
   contenido += '<p class="nota">' + escaparTexto(consejo) + '</p>';
   contenido += '<button type="button" class="boton-juego verde grande" data-accion="jugar">¡A jugar! <span class="flecha">▶</span></button>';
+  contenido += '<button type="button" class="enlace-tutorial" data-accion="tutorial">¿Cómo se juega? Ver el tutorial</button>';
 
   return marcoVentana(juego.indice + 1, escaparTexto(nivel.titulo), contenido, '');
 }
@@ -3646,6 +3667,335 @@ function htmlConfeti() {
   return html;
 }
 
+// ---- web/tutorial.js ----
+// =============================================================================
+// tutorial.js
+// Tutorial guiado que se juega sobre el Nivel 1.
+//
+// El tutorial es una lista de pasos. Cada paso muestra un globo con texto y,
+// si tiene "objetivo", ilumina esa parte de la pantalla y oscurece el resto.
+// Hay tres tipos de paso:
+//   'leer'   solo explica algo; se avanza con el botón "Siguiente".
+//   'tocar'  el jugador tiene que tocar la parte iluminada; el paso avanza
+//            solo cuando se cumple su condición (función "listo").
+//   'libre'  no se oscurece nada: el jugador usa todo el juego y el paso
+//            avanza solo cuando se cumple su condición.
+//
+// Este archivo no cambia la partida: solo mira el estado del juego y dibuja
+// el globo. Quién lo llama es interfaz.js (desde dibujar()).
+// =============================================================================
+
+
+
+// Nombre con el que se guarda en el navegador que el tutorial ya se vio.
+const CLAVE_TUTORIAL = 'metro-mania-tutorial-visto';
+
+
+// ¿Hay un camino de estaciones pintadas desde el origen hasta el destino?
+// Es un recorrido en anchura (BFS) que solo pasa por estaciones pintadas.
+function hayCaminoPintado(nivel, coloracion, origen, destino) {
+  if (coloracion[origen] === undefined || coloracion[destino] === undefined) {
+    return false;
+  }
+  const visitadas = new Set([origen]);
+  const cola = [origen];
+  while (cola.length > 0) {
+    const actual = cola.shift();
+    if (actual === destino) {
+      return true;
+    }
+    for (const vecina of nivel.tramos.get(actual).keys()) {
+      if (!visitadas.has(vecina) && coloracion[vecina] !== undefined) {
+        visitadas.add(vecina);
+        cola.push(vecina);
+      }
+    }
+  }
+  return false;
+}
+
+// ¿La ruta del primer viaje ya llegó al destino?
+function rutaCompleta(juego) {
+  const nivel = juego.partida.nivel;
+  const ruta = juego.partida.rutas[0];
+  if (ruta === undefined || ruta.length === 0) {
+    return false;
+  }
+  return ruta[ruta.length - 1] === nivel.viajes[0].destino;
+}
+
+
+// Arma la lista de pasos con los datos del nivel (nombres y precios).
+function pasosDelTutorial(juego) {
+  const nivel = juego.partida.nivel;
+  const origen = nivel.viajes[0].origen;
+  const destino = nivel.viajes[0].destino;
+  const nombreOrigen = escaparTexto(nombreEstacion(nivel, origen));
+  const nombreDestino = escaparTexto(nombreEstacion(nivel, destino));
+  const operador = nivel.costoOperador;
+  const transbordo = nivel.costoTransbordo;
+  const presupuesto = juego.partida.presupuesto;
+
+  return [
+    {
+      tipo: 'leer',
+      titulo: '¡Bienvenido a Metro Manía!',
+      texto: 'Tu misión es llevar a los pasajeros de una estación a otra <b>gastando lo menos posible</b>. Te enseño a jugar en un minuto.',
+      boton: '¡Empecemos!',
+    },
+    {
+      tipo: 'leer',
+      objetivo: '#letrero',
+      titulo: 'El viaje',
+      texto: 'Este letrero dice de dónde sale el pasajero y a dónde va. Aquí va de <b>' + nombreOrigen + '</b> a <b>' + nombreDestino + '</b>.',
+    },
+    {
+      tipo: 'leer',
+      objetivo: '#dinero',
+      titulo: 'Tu dinero',
+      texto: 'El primer número es lo que llevas gastado y el segundo es el presupuesto: <b>$' + presupuesto + '</b>. Para ganar no te puedes pasar.',
+    },
+    {
+      tipo: 'leer',
+      objetivo: '[data-estacion="' + origen + '"]',
+      titulo: 'Las estaciones',
+      texto: 'Cada estación tiene su nombre y un precio en dorado: lo pagas si tu ruta pasa por ella.',
+    },
+    {
+      tipo: 'leer',
+      objetivo: '.costo-tramo',
+      titulo: 'Los tramos',
+      texto: 'Los rieles unen las estaciones. El número blanco es lo que cuesta recorrer ese tramo.',
+    },
+    {
+      tipo: 'leer',
+      objetivo: '#bandeja',
+      titulo: 'Los operadores',
+      texto: 'Cada gorra es un <b>operador</b>. Una estación solo funciona si le pones una gorra. Cada color que uses cuesta <b>$' + operador + '</b> una sola vez, aunque lo pongas en muchas estaciones.',
+    },
+    {
+      tipo: 'tocar',
+      objetivo: '[data-estacion="' + origen + '"]',
+      titulo: 'Tu turno',
+      texto: 'La gorra azul ya está elegida. <b>Toca ' + nombreOrigen + '</b> para ponerle operador.',
+      listo: function (juego) {
+        return juego.partida.coloracion[origen] !== undefined;
+      },
+    },
+    {
+      tipo: 'libre',
+      titulo: 'Pinta tu camino',
+      texto: 'Ahora pinta de azul las estaciones por donde quieres pasar hasta <b>' + nombreDestino + '</b>. Si te equivocas, toca otra vez la estación para quitarle la gorra.',
+      listo: function (juego) {
+        return hayCaminoPintado(nivel, juego.partida.coloracion, origen, destino);
+      },
+    },
+    {
+      tipo: 'leer',
+      titulo: '⚡ Las peleas',
+      texto: 'Aquí nadie pelea, pero en otros niveles verás <b>rayos</b> entre algunas estaciones: esas dos no pueden tener la misma gorra. Si se la pones, el rayo se pone rojo y tendrás que usar otro color, que también se paga.',
+    },
+    {
+      tipo: 'tocar',
+      objetivo: '[data-herramienta="ruta"]',
+      titulo: 'Trazar la ruta',
+      texto: 'Ya tienes operador. Ahora toca el botón <b>Ruta</b> para trazar el recorrido del pasajero.',
+      listo: function (juego) {
+        return juego.herramienta === 'ruta';
+      },
+    },
+    {
+      tipo: 'libre',
+      titulo: 'Toca en orden',
+      texto: function (juego) {
+        let texto = 'Toca las estaciones una por una, desde <b>' + nombreOrigen + '</b> hasta <b>' + nombreDestino + '</b>, siguiendo los rieles. Para quitar la última, tócala otra vez.';
+        if (rutaCompleta(juego)) {
+          texto = 'Tu ruta pasa por estaciones sin gorra. Ve a <b>Operadores</b> y píntalas, o cambia la ruta.';
+        }
+        return texto;
+      },
+      listo: function (juego) {
+        if (!rutaCompleta(juego)) {
+          return false;
+        }
+        const sinPintar = estacionesSinPintar(nivel, juego.partida.coloracion, juego.partida.rutas[0]);
+        return sinPintar.length === 0;
+      },
+    },
+    {
+      tipo: 'leer',
+      objetivo: '#dinero',
+      titulo: 'La cuenta',
+      texto: 'El contador suma los operadores, los tramos y las estaciones de tu ruta. Si la ruta cambia de color en el camino, cada cambio es un <b>transbordo</b> y cuesta <b>$' + transbordo + '</b> más.',
+    },
+    {
+      tipo: 'leer',
+      objetivo: '.redondos',
+      titulo: 'Si te equivocas',
+      texto: 'Puedes <b>deshacer</b> la última jugada o <b>reiniciar</b> el nivel. El bombillo te da una <b>pista</b> o te muestra la solución.',
+    },
+    {
+      tipo: 'tocar',
+      objetivo: '[data-accion="terminar"]',
+      titulo: '¡A terminar!',
+      texto: 'Toca <b>¡Terminar!</b> Ganas si no pasas del presupuesto. Hay tres estrellas: usar los menos operadores posibles, escoger la ruta más barata con tus colores y lograr el mejor total.',
+      listo: function (juego) {
+        return juego.resultado !== null;
+      },
+    },
+  ];
+}
+
+
+// Si el paso actual es de los que avanzan solos y ya se cumplió, pasa al
+// siguiente. Devuelve true cuando el tutorial se terminó.
+function avanzarTutorialSiSePuede(juego) {
+  if (juego.tutorial === null) {
+    return false;
+  }
+  const pasos = pasosDelTutorial(juego);
+  let paso = pasos[juego.tutorial];
+  while (paso !== undefined && paso.listo !== undefined && paso.listo(juego)) {
+    juego.tutorial = juego.tutorial + 1;
+    paso = pasos[juego.tutorial];
+  }
+  return juego.tutorial >= pasos.length;
+}
+
+
+// Un rectángulo oscuro que tapa parte de la pantalla (y no deja tocarla).
+function cortina(izquierda, arriba, ancho, alto) {
+  if (ancho <= 0 || alto <= 0) {
+    return '';
+  }
+  return '<div class="cortina" style="left:' + izquierda + 'px;top:' + arriba + 'px;width:' + ancho + 'px;height:' + alto + 'px"></div>';
+}
+
+
+// Dibuja (o esconde) el tutorial en la capa dada.
+function dibujarTutorial(juego, capa) {
+  if (juego.tutorial === null) {
+    capa.hidden = true;
+    capa.innerHTML = '';
+    return;
+  }
+  const pasos = pasosDelTutorial(juego);
+  const paso = pasos[juego.tutorial];
+  if (paso === undefined) {
+    capa.hidden = true;
+    capa.innerHTML = '';
+    return;
+  }
+  capa.hidden = false;
+
+  const anchoPantalla = window.innerWidth;
+  const altoPantalla = window.innerHeight;
+
+  // 1. El hueco iluminado: el rectángulo del objetivo con un poco de margen.
+  let hueco = null;
+  if (paso.objetivo !== undefined) {
+    const objetivo = juego.raiz.querySelector(paso.objetivo);
+    if (objetivo !== null) {
+      const caja = objetivo.getBoundingClientRect();
+      // A los objetivos pequeños (una estación) se les deja más margen.
+      let margen = 8;
+      if (caja.width < 90) {
+        margen = 16;
+      }
+      const izquierda = Math.max(0, caja.left - margen);
+      const arriba = Math.max(0, caja.top - margen);
+      const derecha = Math.min(anchoPantalla, caja.right + margen);
+      const abajo = Math.min(altoPantalla, caja.bottom + margen);
+      hueco = { izquierda: izquierda, arriba: arriba, ancho: derecha - izquierda, alto: abajo - arriba };
+    }
+  }
+
+  // 2. Las cortinas oscuras alrededor del hueco (cuatro rectángulos).
+  //    En un paso 'libre' no hay cortinas: se puede tocar todo.
+  let html = '';
+  if (paso.tipo !== 'libre') {
+    if (hueco === null) {
+      html += cortina(0, 0, anchoPantalla, altoPantalla);
+    } else {
+      const abajoHueco = hueco.arriba + hueco.alto;
+      const derechaHueco = hueco.izquierda + hueco.ancho;
+      html += cortina(0, 0, anchoPantalla, hueco.arriba);
+      html += cortina(0, abajoHueco, anchoPantalla, altoPantalla - abajoHueco);
+      html += cortina(0, hueco.arriba, hueco.izquierda, hueco.alto);
+      html += cortina(derechaHueco, hueco.arriba, anchoPantalla - derechaHueco, hueco.alto);
+      // Marco dorado que titila alrededor del hueco.
+      html += '<div class="marco-tutorial" style="left:' + hueco.izquierda + 'px;top:' + hueco.arriba + 'px;width:' + hueco.ancho + 'px;height:' + hueco.alto + 'px"></div>';
+      // En un paso de 'leer', el hueco también se tapa (transparente) para no tocar el juego.
+      if (paso.tipo === 'leer') {
+        html += '<div class="cortina transparente" style="left:' + hueco.izquierda + 'px;top:' + hueco.arriba + 'px;width:' + hueco.ancho + 'px;height:' + hueco.alto + 'px"></div>';
+      }
+    }
+  }
+
+  // 3. El globo con el texto.
+  let texto = paso.texto;
+  if (typeof texto === 'function') {
+    texto = texto(juego);
+  }
+  let clasesGlobo = 'globo-tutorial';
+  if (paso.tipo === 'libre') {
+    clasesGlobo += ' libre';
+  }
+  html += '<div class="' + clasesGlobo + '" role="dialog" aria-live="polite" aria-label="Tutorial">';
+  html += '<div class="cuenta-tutorial">' + (juego.tutorial + 1) + ' / ' + pasos.length + '</div>';
+  html += '<h3>' + paso.titulo + '</h3>';
+  html += '<p>' + texto + '</p>';
+  html += '<div class="botones-tutorial">';
+  html += '<button type="button" class="saltar" data-accion="tutorial-saltar">Saltar tutorial</button>';
+  if (paso.listo === undefined) {
+    let nombreBoton = 'Siguiente';
+    if (paso.boton !== undefined) {
+      nombreBoton = paso.boton;
+    }
+    html += '<button type="button" class="boton-juego verde" data-accion="tutorial-siguiente">' + nombreBoton + ' <span class="flecha">▶</span></button>';
+  } else if (paso.tipo === 'tocar') {
+    html += '<span class="señal-tocar">👆 Tócalo</span>';
+  }
+  html += '</div>';
+  html += '</div>';
+  capa.innerHTML = html;
+
+  // 4. Ubicar el globo: debajo o encima del hueco, donde haya más espacio.
+  //    En los pasos 'libre' va arriba, sobre la cabecera, para no tapar el mapa.
+  const globo = capa.querySelector('.globo-tutorial');
+  const anchoGlobo = globo.offsetWidth;
+  const altoGlobo = globo.offsetHeight;
+  let izquierdaGlobo = (anchoPantalla - anchoGlobo) / 2;
+  let arribaGlobo = (altoPantalla - altoGlobo) / 2;
+
+  if (paso.tipo === 'libre') {
+    arribaGlobo = 10;
+  } else if (hueco !== null) {
+    const centroHueco = hueco.izquierda + hueco.ancho / 2;
+    izquierdaGlobo = centroHueco - anchoGlobo / 2;
+    const espacioAbajo = altoPantalla - (hueco.arriba + hueco.alto);
+    const espacioArriba = hueco.arriba;
+    if (espacioAbajo >= altoGlobo + 20 && espacioAbajo >= espacioArriba) {
+      arribaGlobo = hueco.arriba + hueco.alto + 14;
+    } else if (espacioArriba >= altoGlobo + 20) {
+      arribaGlobo = hueco.arriba - altoGlobo - 14;
+    } else {
+      arribaGlobo = altoPantalla - altoGlobo - 12;
+    }
+  }
+
+  // Que no se salga de la pantalla por los lados.
+  izquierdaGlobo = Math.max(12, Math.min(izquierdaGlobo, anchoPantalla - anchoGlobo - 12));
+  arribaGlobo = Math.max(10, arribaGlobo);
+  globo.style.left = izquierdaGlobo + 'px';
+  globo.style.top = arribaGlobo + 'px';
+
+  const boton = capa.querySelector('[data-accion="tutorial-siguiente"]');
+  if (boton) {
+    boton.focus();
+  }
+}
+
 // ---- web/interfaz.js ----
 // =============================================================================
 // interfaz.js
@@ -3664,6 +4014,7 @@ function htmlConfeti() {
 // Todo lo que cambia en pantalla está guardado en el objeto "juego".
 // Cada vez que el jugador hace algo, se cambia "juego" y se llama a dibujar().
 // =============================================================================
+
 
 
 
@@ -3706,6 +4057,7 @@ function iniciarInterfaz(opciones) {
     verSolucion: false,      // mostrando la solución óptima
     superados: leerProgreso(),
     flotante: null,          // el "+$X" que flota: { id, texto, sube }
+    tutorial: null,          // paso del tutorial (null = no hay tutorial)
   };
   let temporizadorMensaje = null;
 
@@ -3731,6 +4083,7 @@ function iniciarInterfaz(opciones) {
   html += '<div class="menu menu-pista" id="menu-pista" hidden>';
   html += '<button type="button" data-accion="pista">' + imagen('pista', 'mini') + ' Pista</button>';
   html += '<button type="button" data-accion="solucion">' + imagen('solucion', 'mini') + ' Ver solución</button>';
+  html += '<button type="button" data-accion="tutorial"><span class="icono-ayuda">?</span> ¿Cómo se juega?</button>';
   html += '</div>';
   html += '</div>';
   html += '</div>';
@@ -3758,6 +4111,7 @@ function iniciarInterfaz(opciones) {
   html += '</div>';
 
   html += '</div>';
+  html += '<div class="capa-tutorial" id="tutorial" hidden></div>';
   html += '<div class="fondo-modal" id="modal" hidden></div>';
   raiz.innerHTML = html;
 
@@ -3791,6 +4145,23 @@ function iniciarInterfaz(opciones) {
     }
   }
 
+  // ¿El jugador ya vio (o saltó) el tutorial alguna vez?
+  function tutorialVisto() {
+    try {
+      return localStorage.getItem(CLAVE_TUTORIAL) === 'si';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function marcarTutorialVisto() {
+    try {
+      localStorage.setItem(CLAVE_TUTORIAL, 'si');
+    } catch (error) {
+      // el navegador no deja guardar datos: no pasa nada
+    }
+  }
+
   // Un nivel se puede jugar si es el primero, si se superó el anterior o si ya se superó él mismo.
   function estaDesbloqueado(i) {
     return i === 0 || juego.superados.has(i - 1) || juego.superados.has(i);
@@ -3814,6 +4185,7 @@ function iniciarInterfaz(opciones) {
     juego.resultado = null;
     juego.verSolucion = false;
     juego.flotante = null;
+    juego.tutorial = null;
     olvidarFondo();
     mostrarMensaje('', '');
     dibujar();
@@ -3922,6 +4294,20 @@ function iniciarInterfaz(opciones) {
       juego.intro = true;
     } else if (nombre === 'jugar') {
       juego.intro = false;
+      // La primera vez que se juega el nivel 1, arranca el tutorial.
+      if (juego.indice === 0 && !tutorialVisto()) {
+        juego.tutorial = 0;
+      }
+    } else if (nombre === 'tutorial') {
+      // El tutorial siempre se juega en el nivel 1, empezando de cero.
+      cargarNivel(0);
+      juego.intro = false;
+      juego.tutorial = 0;
+    } else if (nombre === 'tutorial-siguiente') {
+      juego.tutorial = juego.tutorial + 1;
+    } else if (nombre === 'tutorial-saltar') {
+      juego.tutorial = null;
+      marcarTutorialVisto();
     } else if (nombre === 'deshacer') {
       juego.menu = null;
       juego.verSolucion = false;
@@ -4068,6 +4454,7 @@ function iniciarInterfaz(opciones) {
     temporizadorTamano = setTimeout(function () {
       olvidarFondo();
       dibujarMapa(juego);
+      dibujarTutorial(juego, elemento('tutorial'));
     }, 150);
   });
 
@@ -4079,6 +4466,11 @@ function iniciarInterfaz(opciones) {
   // Vuelve a dibujar todo. El orden importa: el aviso y la bandeja van antes
   // del mapa, porque el mapa mide cuánto espacio le dejan.
   function dibujar() {
+    // Si el paso del tutorial ya se cumplió, pasar al siguiente.
+    if (avanzarTutorialSiSePuede(juego)) {
+      juego.tutorial = null;
+      marcarTutorialVisto();
+    }
     dibujarCabecera();
     dibujarMenus();
     dibujarDinero();
@@ -4087,6 +4479,8 @@ function iniciarInterfaz(opciones) {
     dibujarMapa(juego);
     dibujarMensaje();
     dibujarVentana();
+    // El tutorial va de último: necesita que todo lo demás ya esté en su sitio.
+    dibujarTutorial(juego, elemento('tutorial'));
   }
 
   // Placa "NV n" y letrero con el viaje.
